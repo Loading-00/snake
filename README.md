@@ -1,6 +1,6 @@
 # Snake
 
-this is a terminal based snake game (also my first full programming project yayy!)
+a terminal based snake game (also my first full programming project yay!)
 
 ## Requirements
 - GCC
