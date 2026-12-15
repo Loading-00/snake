@@ -1,0 +1,8 @@
+# Compiled executable
+/snake
+
+# Object files
+*.o
+
+# Build directory
+/build/
