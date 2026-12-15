@@ -14,48 +14,55 @@ void inputInit(void) {
     curs_set(0);
     wtimeout(stdscr, 10);
 }
-char inputRead(GAME *game)
+char inputRead(void)
 {
     int key = getch();
     switch (key)
     {
         case KEY_UP:
+            return 'u';
+        case KEY_DOWN:
+            return 'd';
+        case KEY_LEFT:
+            return 'l';
+        case KEY_RIGHT:
+            return 'r';
+        default:
+            return '\0';
+    }
+}
+
+void inputApply(GAME *game, char direction)
+{
+    switch (direction)
+    {
+        case 'u':
             if (game->yV != -1)
             {
-                game->yV = 1;
                 game->xV = 0;
-            }       
-            clearInputBuffer();
-            return 't';
-        case KEY_DOWN:
+                game->yV = 1;
+            }
+            break;
+        case 'd':
             if (game->yV != 1)
             {
-                game->yV = -1;
                 game->xV = 0;
+                game->yV = -1;
             }
-            clearInputBuffer();
-            return 't';
-        case KEY_LEFT:
+            break;
+        case 'l':
             if (game->xV != 1)
             {
                 game->xV = -1;
                 game->yV = 0;
             }
-            clearInputBuffer();
-            return 't';
-        case KEY_RIGHT:
+            break;
+        case 'r':
             if (game->xV != -1)
             {
                 game->xV = 1;
                 game->yV = 0;
             }
-            clearInputBuffer();
-            return 't';
+            break;
     }
-    return 'f';
-}
-
-void clearInputBuffer(void)
-{
-    while (getch() != ERR);
 }

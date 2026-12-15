@@ -5,7 +5,7 @@
 #include "game.h"
 
 void inputInit(void);
-char inputRead(GAME *game);
-void clearInputBuffer(void);
+char inputRead(void);
+void inputApply(GAME *game, char direction);
 
 #endif // INPUT_H

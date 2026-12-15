@@ -10,10 +10,13 @@ int main(void) {
     //yeaaaa all this clock shi is all gpt, i mean it is pretty simple but i didn't write it
     struct timespec lastTick;
     clock_gettime(CLOCK_MONOTONIC, &lastTick);
+    char pendingTurn = '\0';
     while (1)
     {
-        // Check input 
-        inputRead(&game);
+        // Keep only one turn queued until the next movement tick.
+        char turn = inputRead();
+        if (pendingTurn == '\0')
+            pendingTurn = turn;
 
         // Check elapsed time
         struct timespec now;
@@ -26,6 +29,8 @@ int main(void) {
         // Update game every 90 ms
         if (elapsed >= 90000000LL)
         {
+            inputApply(&game, pendingTurn);
+            pendingTurn = '\0';
             if (gameUpdate(&game) == 'l')
                 break;
 
